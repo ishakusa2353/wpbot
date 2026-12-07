@@ -1,0 +1,52 @@
+# PRIME MONIR • Maya v1.0.0 ULTRA — Docker build-context exclusions.
+#
+# Mirrors the runtime-state parts of .gitignore that must never be baked
+# into the image. Railway builds from a clean clone, so most of these do
+# not exist in its context — this is defense-in-depth for local
+# `docker build` from a dirty working tree (node_modules, .git, .env and
+# live runtime state must never ship inside the image).
+#
+# Tracked seed data is NOT excluded: data/*.json defaults (antibot.json,
+# antidelete.json, …), data/kb/ and data/skills/ are read by the bot at
+# runtime. Only the gitignored runtime files below are excluded.
+node_modules
+.git
+session/
+sessions/
+tmp/
+temp/
+.npm/
+.mahiru-backup/
+vv_vault/
+.env*
+*.tmp-*
+*.restore-*
+data/backups/
+data/orig/
+data/tenants/
+data/plugins/
+data/stickerpacks/
+data/yt-dlp
+data/baileys-version.json
+data/buttonTokenSecret.json
+data/chatbot_memory.json
+data/chatbot_roles.json
+data/leads.json
+data/messageCount.json
+data/owner.json
+data/ownerIdentity.json
+data/premium.json
+data/userGroupData.json
+data/warnings.json
+data/mediaTokens.json
+data/maya_error_reports.json
+data/voice_prefs.json
+data/dynamic_owners.json
+data/identity_graph.json
+data/pending_root_lids.json
+data/lid_map.json
+data/graph_cutover_audit.json
+data/chatbot_selfstate.json
+data/prefix.json
+data/alwaysonline.json
+data/knowledge.json

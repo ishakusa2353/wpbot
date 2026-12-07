@@ -1,0 +1,64 @@
+# Local runtime backups (never commit user data)
+.mahiru-backup/
+*.tmp-*
+*.restore-*
+.npm/
+vv_vault/
+# Item 4 Fix 5 — WA version disk cache (runtime file, never commit)
+data/baileys-version.json
+# H2 (Phase 5) — runtime user data: never commit (untracking does not touch live server files)
+data/chatbot_memory.json
+data/chatbot_roles.json
+data/leads.json
+data/messageCount.json
+data/owner.json
+data/ownerIdentity.json
+data/premium.json
+data/userGroupData.json
+data/warnings.json
+baileys_store.json
+# C-9 (Stage 1 S0) — new runtime data: per-tenant state + HMAC button-token secret (never commit)
+data/tenants/
+data/buttonTokenSecret.json
+# Media v4.0 §3.4 — persistent media button tokens (runtime file, never commit)
+data/mediaTokens.json
+# v5.0 §1 — persistent menu number→command map (runtime file, never commit)
+data/menuNumberMap.json
+# A0 (Phase A) — per-plugin manifest + data (never commit)
+data/plugins/
+# U1 (3 upgrades) — error-reporter disk ledger (runtime file, never commit)
+data/maya_error_reports.json
+# B0 (Phase B) — runtime user data (never commit)
+data/voice_prefs.json
+data/dynamic_owners.json
+# D1-4 (Final Directive §1) — identity runtime data (never commit):
+# UID graph, learned-LID pending queue, LID map (all fail-closed if lost)
+data/identity_graph.json
+data/pending_root_lids.json
+data/lid_map.json
+# D2-5 (Final Directive §2) — graph cutover audit trail (never commit)
+data/graph_cutover_audit.json
+# Shotfix M (screenshot fix round) — VPN unlocker registry root (runtime data, never commit)
+data/orig/
+# Shotfix I/J (screenshot fix round) — new runtime data: per-chat self-state,
+# custom prefix, always-online toggle, sticker packs (never commit)
+data/chatbot_selfstate.json
+data/prefix.json
+data/alwaysonline.json
+data/stickerpacks/
+# D7-2 (Final Directive §7) — local safe-backup output (never commit)
+data/backups/
+# D7-4 (Final Directive §7) — temp dirs cleared by .cleartmp (runtime only)
+tmp/
+temp/
+session/
+sessions/
+data/knowledge.json
+.env*
+data/yt-dlp
+# AINCRAD APEX (payload 94, stream 5) — L-3: growth স্টোরে স্বেচ্ছায় দেওয়া
+# ফোন/নাম/UID প্লেইনটেক্সটে থাকে — ভুল git add-এ রেপোতে ওঠা চলবে না।
+data/aincrad_growth.json
+# AINCRAD APEX (payload 94, stream 7) — শেষ ব্রডকাস্ট-স্টোর (L-5-এর
+# lastBroadcast ফাইল) — গ্রোথ-স্টোরের মতোই রেপোতে ওঠা চলবে না।
+data/aincrad_news.json

@@ -1,0 +1,6 @@
+# Media v4.0 §3 — Railway (Nixpacks) build needs the system ffmpeg binary:
+# video remux/encode (H.264+AAC) and VOICE NOTE Opus conversion shell out
+# to `ffmpeg`. Without it the engines degrade gracefully (send as-is /
+# normal audio + honest note), but the install makes the full pipeline work.
+[phases.setup]
+aptPkgs = ["ffmpeg"]
