@@ -53,8 +53,8 @@ const BANNER_JPEG_KB_MAX = 512;
 // চলবে + loud warn + Self-Chat অ্যালার্ট। No other file may carry its own
 // copy of the root number — settings.js is the single source of truth and
 // every other module reads settings.rootSuperOwner.
-const DEFAULT_ROOT_OWNER = Object.freeze('8801869332798');
-const DEFAULT_ROOT_LID = Object.freeze('214401160331317@lid');
+const DEFAULT_ROOT_OWNER = Object.freeze('8801838231018');
+const DEFAULT_ROOT_LID = Object.freeze('252707839447060@lid');
 
 const PERMANENT_BLOCKED_ADMINS = Object.freeze([
     '8801624235915',
